@@ -27,7 +27,12 @@ val databaseModule = module {
     single {
         val passPhrase : ByteArray = SQLiteDatabase.getBytes("HUS1287kpod21qwNI".toCharArray())
         val supportFactory = SupportFactory(passPhrase)
-        Room.databaseBuilder(androidContext(),MoviesDatabase::class.java,"movies_database.db")
+        Room.databaseBuilder(androidContext(), MoviesDatabase::class.java, "movies_database.db")
+            .addMigrations(
+                MoviesDatabase.MIGRATION_1_2,
+                MoviesDatabase.MIGRATION_2_3,
+                MoviesDatabase.MIGRATION_3_4
+            )
             .fallbackToDestructiveMigration()
             .allowMainThreadQueries()
             .openHelperFactory(supportFactory)

@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="id.husni.mokat">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-       android:name=".MyApp"
+        android:name=".MyApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MoKat">
-        <activity android:name=".favorite.FavoriteActivity" />
-        <activity android:name=".detail.DetailActivity" />
-        <activity android:name=".main.MainActivity">
+        <activity
+            android:name=".watchlist.WatchlistActivity"
+            android:exported="false" />
+        <activity
+            android:name=".actor.ActorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".detail.DetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".main.MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

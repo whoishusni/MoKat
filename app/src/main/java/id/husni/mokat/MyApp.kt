@@ -6,6 +6,7 @@ import id.husni.mokat.core.di.networkModule
 import id.husni.mokat.core.di.repositoryModule
 import id.husni.mokat.di.useCaseModule
 import id.husni.mokat.di.viewModelModule
+import id.husni.mokat.watchlist.WatchlistNotificationHelper
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -25,5 +26,7 @@ class MyApp: Application() {
                 viewModelModule
             ))
         }
+        WatchlistNotificationHelper.createChannel(this)
+        WatchlistNotificationHelper.schedulePeriodicCheck(this)
     }
 }

@@ -12,5 +12,7 @@ data class Movies(
     val overview: String,
     val backdropPath: String,
     val posterPath: String,
-    val isFavorite: Boolean
-): Parcelable
+    val isFavorite: Boolean,
+    val mediaType: MediaType = MediaType.MOVIE,
+    val isWatchlist: Boolean = false
+) : Parcelable
